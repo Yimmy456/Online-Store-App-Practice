@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'product.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -57,7 +59,43 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
   int _counter = 0;
-
+  final List<Product> _products = const [
+    Product(
+      id: 1,
+      title: 'Laptop',
+      price: 700,
+      rating: 4.5,
+      thumbnail: 'laptop image',
+    ),
+    Product(
+      id: 2,
+      title: 'Lava Lamp',
+      price: 70,
+      rating: 4.7,
+      thumbnail: 'lava lamp image',
+    ),
+    Product(
+      id: 3,
+      title: 'Tie',
+      price: 45,
+      rating: 4.6,
+      thumbnail: 'tie image',
+    ),
+    Product(
+      id: 4,
+      title: 'Ball',
+      price: 40,
+      rating: 4.5,
+      thumbnail: 'ball image',
+    ),
+    Product(
+      id: 5,
+      title: 'Mug',
+      price: 20,
+      rating: 4.2,
+      thumbnail: 'mug image',
+    ),
+  ];
   void _incrementCounter() {
     setState(() {
       // This call to setState tells the Flutter framework that something has
@@ -96,33 +134,18 @@ class _MyHomePageState extends State<MyHomePage> {
         title: Text(widget.title),
       ),
       body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: .center,
-          children: [
-            const Text('Items in cart:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
+        child: ListView.builder(
+          itemCount: _products.length,
+          itemBuilder: (context, index) {
+            final product = _products[index];
+
+            return ListTile(
+              title: Text(product.title),
+              subtitle: Text('\$${product.price.toStringAsFixed(2)}'),
+            );
+          },
         ),
       ),
-
       floatingActionButton: Row(
         mainAxisSize: .min,
         children: [
