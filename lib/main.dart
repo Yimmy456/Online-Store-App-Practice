@@ -96,6 +96,7 @@ class _MyHomePageState extends State<MyHomePage> {
       thumbnail: 'mug image',
     ),
   ];
+
   void _incrementCounter() {
     setState(() {
       // This call to setState tells the Flutter framework that something has
@@ -132,19 +133,27 @@ class _MyHomePageState extends State<MyHomePage> {
         // Here we take the value from the MyHomePage object that was created by
         // the App.build method, and use it to set our appbar title.
         title: Text(widget.title),
-      ),
-      body: Center(
-        child: ListView.builder(
-          itemCount: _products.length,
-          itemBuilder: (context, index) {
-            final product = _products[index];
 
-            return ListTile(
-              title: Text(product.title),
-              subtitle: Text('\$${product.price.toStringAsFixed(2)}'),
-            );
-          },
-        ),
+        actions: [
+          IconButton(
+            icon: Badge(
+              label: Text(_counter.toString()),
+              child: const Icon(Icons.shopping_cart),
+            ),
+            onPressed: () {},
+          ),
+        ],
+      ),
+      body: ListView.builder(
+        itemCount: _products.length,
+        itemBuilder: (context, index) {
+          final product = _products[index];
+
+          return ListTile(
+            title: Text(product.title),
+            subtitle: Text('\$${product.price.toStringAsFixed(2)}'),
+          );
+        },
       ),
       floatingActionButton: Row(
         mainAxisSize: .min,
@@ -155,7 +164,7 @@ class _MyHomePageState extends State<MyHomePage> {
             heroTag: 'add',
             child: const Icon(Icons.add_shopping_cart),
           ),
-          SizedBox(width: 12),
+          const SizedBox(width: 12),
           FloatingActionButton(
             onPressed: _decrementCounter,
             tooltip: 'Remove from Cart',
