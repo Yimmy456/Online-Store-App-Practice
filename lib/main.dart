@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'product.dart';
+import 'cart_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -58,7 +59,6 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
   final List<Product> _products = const [
     Product(
       id: 1,
@@ -104,25 +104,6 @@ class _MyHomePageState extends State<MyHomePage> {
       total += quantity;
     }
     return total;
-  }
-
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
-  }
-
-  void _decrementCounter() {
-    setState(() {
-      if (_counter > 0) {
-        _counter--;
-      }
-    });
   }
 
   void _incrementItem(int itemID) {
@@ -182,7 +163,15 @@ class _MyHomePageState extends State<MyHomePage> {
               label: Text(_cartCount.toString()),
               child: const Icon(Icons.shopping_cart),
             ),
-            onPressed: () {},
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) =>
+                      CartPage(cart: _cart, products: _products),
+                ),
+              );
+            },
           ),
         ],
       ),
@@ -230,7 +219,7 @@ class _MyHomePageState extends State<MyHomePage> {
           );
         },
       ),
-      floatingActionButton: Row(
+      /*floatingActionButton: Row(
         mainAxisSize: .min,
         children: [
           FloatingActionButton(
@@ -247,7 +236,7 @@ class _MyHomePageState extends State<MyHomePage> {
             child: const Icon(Icons.remove_shopping_cart),
           ),
         ],
-      ),
+      ),*/
     );
   }
 }
