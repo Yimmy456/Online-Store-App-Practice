@@ -96,6 +96,15 @@ class _MyHomePageState extends State<MyHomePage> {
       thumbnail: 'mug image',
     ),
   ];
+  final Map<int, int> _cart = {};
+
+  int get _cartCount {
+    int total = 0;
+    for (final quantity in _cart.values) {
+      total += quantity;
+    }
+    return total;
+  }
 
   void _incrementCounter() {
     setState(() {
@@ -113,6 +122,39 @@ class _MyHomePageState extends State<MyHomePage> {
       if (_counter > 0) {
         _counter--;
       }
+    });
+  }
+
+  void _incrementItem(int itemID) {
+    setState(() {
+      _cart.update(itemID, (value) => value + 1, ifAbsent: () => 1);
+    });
+  }
+
+  void _decrementItem(int itemID) {
+    final quantity = _cart[itemID];
+    if (quantity == null) {
+      return;
+    }
+
+    setState(() {
+      if (quantity <= 1) {
+        _deleteItem(itemID);
+      } else {
+        _cart.update(itemID, (value) => value - 1);
+      }
+    });
+  }
+
+  void _deleteItem(int itemID) {
+    final quantity = _cart[itemID];
+    if (quantity == null) {
+      return;
+    }
+
+    setState(() {
+      _cart.update(itemID, (value) => 0);
+      _cart.remove(itemID);
     });
   }
 
@@ -137,7 +179,7 @@ class _MyHomePageState extends State<MyHomePage> {
         actions: [
           IconButton(
             icon: Badge(
-              label: Text(_counter.toString()),
+              label: Text(_cartCount.toString()),
               child: const Icon(Icons.shopping_cart),
             ),
             onPressed: () {},
@@ -148,10 +190,43 @@ class _MyHomePageState extends State<MyHomePage> {
         itemCount: _products.length,
         itemBuilder: (context, index) {
           final product = _products[index];
+          final quantity = _cart[product.id] ?? 0;
 
           return ListTile(
             title: Text(product.title),
             subtitle: Text('\$${product.price.toStringAsFixed(2)}'),
+            trailing: Row(
+              mainAxisSize: .min,
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.add_shopping_cart),
+                  tooltip: 'Add item to cart',
+                  onPressed: () => _incrementItem(product.id),
+                ),
+
+                SizedBox(width: 32, child: Center(child: Text('$quantity'))),
+
+                IconButton(
+                  icon: const Icon(Icons.remove_shopping_cart),
+                  tooltip: 'Decrease item quantity from cart',
+                  onPressed: quantity > 1
+                      ? () => _decrementItem(product.id)
+                      : null,
+                ),
+
+                const SizedBox(width: 12),
+
+                IconButton(
+                  icon: const Icon(Icons.delete),
+                  tooltip: quantity > 1
+                      ? 'Remove all of this item from cart'
+                      : 'Remove item from cart',
+                  onPressed: quantity > 0
+                      ? () => _deleteItem(product.id)
+                      : null,
+                ),
+              ],
+            ),
           );
         },
       ),
